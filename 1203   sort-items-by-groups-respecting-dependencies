@@ -1,0 +1,70 @@
+class Solution {
+    public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
+        int id = m;
+
+        List<Integer>[] groupItems = new List[n + m];
+        List<Integer>[] itemGraph = new List[n];
+        List<Integer>[] groupGraph = new List[n + m];
+
+        int[] itemIn = new int[n];
+        int[] groupIn = new int[n + m];
+
+        Arrays.setAll(groupItems, i -> new ArrayList<>());
+        Arrays.setAll(itemGraph, i -> new ArrayList<>());
+        Arrays.setAll(groupGraph, i -> new ArrayList<>());
+
+        for (int i = 0; i < n; i++) {
+            if (group[i] == -1) group[i] = id++;
+            groupItems[group[i]].add(i);
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int prev : beforeItems.get(i)) {
+                if (group[i] == group[prev]) {
+                    itemGraph[prev].add(i);
+                    itemIn[i]++;
+                } else {
+                    groupGraph[group[prev]].add(group[i]);
+                    groupIn[group[i]]++;
+                }
+            }
+        }
+
+        List<Integer> groups = new ArrayList<>();
+        for (int i = 0; i < id; i++) groups.add(i);
+
+        List<Integer> order = topoSort(groupIn, groupGraph, groups);
+        if (order.size() != groups.size()) return new int[0];
+
+        List<Integer> ans = new ArrayList<>();
+
+        for (int g : order) {
+            List<Integer> items = topoSort(itemIn, itemGraph, groupItems[g]);
+            if (items.size() != groupItems[g].size()) return new int[0];
+            ans.addAll(items);
+        }
+
+        return ans.stream().mapToInt(i -> i).toArray();
+    }
+
+    private List<Integer> topoSort(int[] in, List<Integer>[] graph, List<Integer> nodes) {
+        Queue<Integer> q = new LinkedList<>();
+
+        for (int node : nodes) {
+            if (in[node] == 0) q.offer(node);
+        }
+
+        List<Integer> ans = new ArrayList<>();
+
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            ans.add(u);
+
+            for (int v : graph[u]) {
+                if (--in[v] == 0) q.offer(v);
+            }
+        }
+
+        return ans;
+    }
+}
