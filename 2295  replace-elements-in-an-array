@@ -1,0 +1,25 @@
+class Solution {
+    public int[] arrayChange(int[] nums, int[][] operations) {
+        int arrayLength = nums.length;
+      
+        Map<Integer, Integer> valueToIndexMap = new HashMap<>(arrayLength);
+      
+        for (int i = 0; i < arrayLength; ++i) {
+            valueToIndexMap.put(nums[i], i);
+        }
+      
+        for (int[] operation : operations) {
+            int oldValue = operation[0];
+            int newValue = operation[1];
+          
+            int index = valueToIndexMap.get(oldValue);
+          
+            nums[index] = newValue;
+          
+            valueToIndexMap.put(newValue, index);
+            valueToIndexMap.remove(oldValue);
+        }
+      
+        return nums;
+    }
+}
