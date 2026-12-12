@@ -1,0 +1,22 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+        Arrays.sort(nums);
+        int length = nums.length;
+
+        long smallest = nums[0];
+        long secondSmallest = nums[1];
+
+        long secondLargest = nums[length - 2];
+        long largest = nums[length - 1];
+
+        final int scale = 100000;
+
+        long productSmallest = smallest * secondSmallest * scale;
+
+        long productLargest = secondLargest * largest * scale;
+
+        long productMixed = -smallest * largest * scale;
+
+        return Math.max(Math.max(productSmallest, productLargest), productMixed);
+    }
+}
