@@ -1,0 +1,16 @@
+class Solution {
+    
+    public String replaceDigits(String s) {
+        char[] charArray = s.toCharArray();
+      
+        for (int index = 1; index < charArray.length; index += 2) {
+            char previousChar = charArray[index - 1];
+          
+            int shiftAmount = charArray[index] - '0';
+          
+            charArray[index] = (char) (previousChar + shiftAmount);
+        }
+      
+        return String.valueOf(charArray);
+    }
+}
