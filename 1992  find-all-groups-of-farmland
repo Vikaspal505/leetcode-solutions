@@ -1,0 +1,30 @@
+class Solution {
+    public int[][] findFarmland(int[][] land) {
+        List<int[]> farmlands = new ArrayList<>();
+        int rows = land.length;
+        int cols = land[0].length;
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                if (land[row][col] == 0) {
+                    continue;
+                }
+                if (col > 0 && land[row][col - 1] == 1) {
+                    continue;
+                }
+                if (row > 0 && land[row - 1][col] == 1) {
+                    continue;
+                }
+                int bottomRow = row;
+                int rightCol = col;
+                while (bottomRow + 1 < rows && land[bottomRow + 1][col] == 1) {
+                    bottomRow++;
+                }
+                while (rightCol + 1 < cols && land[bottomRow][rightCol + 1] == 1) {
+                    rightCol++;
+                }
+                farmlands.add(new int[] {row, col, bottomRow, rightCol});
+            }
+        }
+        return farmlands.toArray(new int[farmlands.size()][4]);
+    }
+}
