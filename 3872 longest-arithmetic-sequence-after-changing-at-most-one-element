@@ -1,0 +1,55 @@
+class Solution {
+    public int longestArithmetic(int[] nums) {
+        int n = nums.length;
+        int[] diff = new int[n];
+        for (int i = 1; i < n; i++) {
+            diff[i] = nums[i] - nums[i - 1];
+        }
+        int[] prefixRun = new int[n];
+        int[] suffixRun = new int[n];
+        Arrays.fill(prefixRun, 2);
+        Arrays.fill(suffixRun, 2);
+        prefixRun[0] = 1;        
+        suffixRun[n - 1] = 1;
+
+        for (int i = 2; i < n; i++) {
+            if (diff[i] == diff[i - 1]) {
+                prefixRun[i] = prefixRun[i - 1] + 1;
+            }
+        }
+
+        for (int i = n - 3; i >= 0; i--) {
+            if (diff[i + 1] == diff[i + 2]) {
+                suffixRun[i] = suffixRun[i + 1] + 1;
+            }
+        }
+        int ans = 3;
+
+        for (int i = 0; i < n; i++) {
+            ans = Math.max(ans, Math.max(prefixRun[i], suffixRun[i]));
+            if (i > 0) {
+                ans = Math.max(ans, prefixRun[i - 1] + 1);
+            }
+            if (i + 1 < n) {
+                ans = Math.max(ans, suffixRun[i + 1] + 1);
+            }
+            if (i > 0 && i < n - 1) {
+                int gap = nums[i + 1] - nums[i - 1];
+                if (gap % 2 == 0) {
+                    int half = gap / 2;          
+                    int merged = 3;              
+
+                    if (i > 1 && half == diff[i - 1]) {
+                        merged += prefixRun[i - 1] - 1;
+                    }
+                    if (i < n - 2 && half == diff[i + 2]) {
+                        merged += suffixRun[i + 1] - 1;
+                    }
+                    ans = Math.max(ans, merged);
+                }
+            }
+        }
+
+        return ans;
+    }
+}
