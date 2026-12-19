@@ -1,0 +1,19 @@
+class Solution {
+    public boolean isPrefixString(String s, String[] words) {
+        StringBuilder concatenatedString = new StringBuilder();
+      
+        for (String word : words) {
+            concatenatedString.append(word);
+          
+            if (concatenatedString.length() > s.length()) {
+                return false;
+            }
+          
+            if (concatenatedString.length() == s.length()) {
+                return s.equals(concatenatedString.toString());
+            }
+        }
+      
+        return false;
+    }
+}
