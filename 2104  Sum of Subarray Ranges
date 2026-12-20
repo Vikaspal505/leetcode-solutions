@@ -1,0 +1,21 @@
+class Solution {
+  
+    public long subArrayRanges(int[] nums) {
+        long totalSum = 0;
+        int arrayLength = nums.length;
+      
+        for (int startIndex = 0; startIndex < arrayLength - 1; startIndex++) {
+            int minValue = nums[startIndex];
+            int maxValue = nums[startIndex];
+          
+            for (int endIndex = startIndex + 1; endIndex < arrayLength; endIndex++) {
+                minValue = Math.min(minValue, nums[endIndex]);
+                maxValue = Math.max(maxValue, nums[endIndex]);
+              
+                totalSum += (maxValue - minValue);
+            }
+        }
+      
+        return totalSum;
+    }
+}
