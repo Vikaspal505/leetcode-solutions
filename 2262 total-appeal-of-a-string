@@ -1,0 +1,22 @@
+class Solution {
+    public long appealSum(String s) {
+        long totalAppealSum = 0;
+      
+        long currentAppealSum = 0;
+      
+        int[] lastPositionOfChar = new int[26];
+        Arrays.fill(lastPositionOfChar, -1);
+      
+        for (int currentIndex = 0; currentIndex < s.length(); ++currentIndex) {
+            int charIndex = s.charAt(currentIndex) - 'a';
+          
+            currentAppealSum += currentIndex - lastPositionOfChar[charIndex];
+          
+            totalAppealSum += currentAppealSum;
+          
+            lastPositionOfChar[charIndex] = currentIndex;
+        }
+      
+        return totalAppealSum;
+    }
+}
