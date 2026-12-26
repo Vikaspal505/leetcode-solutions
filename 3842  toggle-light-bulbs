@@ -1,0 +1,18 @@
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        int[] state = new int[101];
+
+        for (int index : bulbs) {
+            state[index] ^= 1;
+        }
+
+        List<Integer> result = new ArrayList<>();
+        for (int i = 0; i < state.length; ++i) {
+            if (state[i] == 1) {
+                result.add(i);
+            }
+        }
+
+        return result;
+    }
+}
