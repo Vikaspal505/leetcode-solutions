@@ -1,0 +1,24 @@
+class Solution {
+
+    private static final int GREEN_TIME = 0;
+
+    private static final int ORANGE_TIME = 30;
+
+    private static final int RED_TIME_LIMIT = 90;
+
+    public String trafficSignal(int timer) {
+        if (timer == GREEN_TIME) {
+            return "Green";
+        }
+
+        if (timer == ORANGE_TIME) {
+            return "Orange";
+        }
+
+        if (timer > ORANGE_TIME && timer <= RED_TIME_LIMIT) {
+            return "Red";
+        }
+
+        return "Invalid";
+    }
+}
